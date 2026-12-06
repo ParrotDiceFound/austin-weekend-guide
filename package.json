@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "check": "node --check app.js && node --check netlify/functions/guide-state.mjs && node scripts/validate-taxonomy.js"
+    "check": "node --check app.js && node --check seasonal.js && node --check netlify/functions/guide-state.mjs && node scripts/validate-taxonomy.js && node scripts/test-seasonal.js"
   },
   "dependencies": {
     "@netlify/blobs": "^10.7.9"

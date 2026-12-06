@@ -681,6 +681,24 @@
         "food",
         "kidFriendly"
       ]
+    },
+    "pumpkin-nights": {
+      "category": "outdoors",
+      "tags": [
+        "kidFriendly"
+      ]
+    },
+    "bryker-woods-witches-ride": {
+      "category": "outdoors",
+      "tags": [
+        "kidFriendly"
+      ]
+    },
+    "crowes-nest-farm": {
+      "category": "outdoors",
+      "tags": [
+        "kidFriendly"
+      ]
     }
   }
 }

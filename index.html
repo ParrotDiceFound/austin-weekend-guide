@@ -27,6 +27,26 @@
       </div>
     </section>
 
+    <nav class="guide-tabs" aria-label="Activity collection">
+      <button class="guide-tab active" data-view="anytime" aria-pressed="true">Anytime</button>
+      <button class="guide-tab" data-view="seasonal" aria-pressed="false">Seasonal</button>
+    </nav>
+    <section id="seasonal-controls" class="seasonal-controls" aria-label="Seasonal browsing" hidden>
+      <p>Annual traditions, saved for next time. Check the organizer for this year’s dates.</p>
+      <div class="filter-pills" aria-label="Seasonal range">
+        <button class="pill" data-range="upcoming">Coming up</button>
+        <button class="pill" data-range="year">Full year</button>
+      </div>
+      <label for="holiday-filter">Holiday or season</label>
+      <select id="holiday-filter">
+        <option value="">All seasons</option>
+        <option value="halloween">Halloween</option>
+        <option value="christmas">Christmas / Winter Holidays</option>
+        <option value="july-fourth">Fourth of July</option>
+        <option value="other">Other Seasonal</option>
+      </select>
+    </section>
+
     <!-- Filter Bar -->
     <section class="filter-bar" id="filter-bar">
       <div class="filter-group">
@@ -116,6 +136,8 @@
   <script src="data/activities.js"></script>
   <script src="data/parks-outdoor-activities.js"></script>
   <script src="data/indoor-evening-activities.js"></script>
+  <script src="data/seasonal-activities.js"></script>
+  <script src="seasonal.js"></script>
   <script src="data/characters.js"></script>
   <!-- App logic last -->
   <script src="app.js"></script>

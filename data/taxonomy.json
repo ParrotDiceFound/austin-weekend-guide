@@ -54,6 +54,14 @@
         "kidFriendly"
       ]
     },
+    "red-bud-isle": {
+      "category": "outdoors",
+      "tags": [
+        "dogFriendly",
+        "hiking",
+        "kidFriendly"
+      ]
+    },
     "south-congress": {
       "category": "outdoors",
       "tags": [
@@ -679,6 +687,24 @@
       "category": "outdoors",
       "tags": [
         "food",
+        "kidFriendly"
+      ]
+    },
+    "pumpkin-nights": {
+      "category": "outdoors",
+      "tags": [
+        "kidFriendly"
+      ]
+    },
+    "bryker-woods-witches-ride": {
+      "category": "outdoors",
+      "tags": [
+        "kidFriendly"
+      ]
+    },
+    "crowes-nest-farm": {
+      "category": "outdoors",
+      "tags": [
         "kidFriendly"
       ]
     }

@@ -3,6 +3,12 @@
 // Descriptions are 150-250 words capturing vibe, practical details, and what makes the place special.
 
 const ACTIVITIES = [
+  {
+    id: "crowes-nest-farm", name: "Crowe’s Nest Farm",
+    description: "A working farm and animal rescue sanctuary in Manor, with domestic farm animals, native Texas wildlife, gardens, and walking paths. Educational exhibits, miniature farm animals, and hayrides make it a good outing with children. Bring a picnic and check which demonstrations and rides are running. Located at 10300 Taylor Lane. The visitor page lists regular family visits without reservations, but seasonal festivals may have different hours and tickets; check current visiting details before driving out. Dogs are not allowed.",
+    link: "https://www.crowesnestfarm.org/visit", neighborhood: "Manor / East of Austin",
+    cost: "cheap", eventDate: null, venue: null, source: "curated", sourceUrl: "https://www.crowesnestfarm.org/visit"
+  },
   // ============================================================
   // WATER ACTIVITIES
   // ============================================================

@@ -2,7 +2,8 @@
 
 var ALL_ACTIVITIES = ACTIVITIES
   .concat(typeof PARKS_OUTDOOR_ACTIVITIES !== "undefined" ? PARKS_OUTDOOR_ACTIVITIES : [])
-  .concat(typeof INDOOR_EVENING_ACTIVITIES !== "undefined" ? INDOOR_EVENING_ACTIVITIES : []);
+  .concat(typeof INDOOR_EVENING_ACTIVITIES !== "undefined" ? INDOOR_EVENING_ACTIVITIES : [])
+  .concat(typeof SEASONAL_ACTIVITIES !== "undefined" ? SEASONAL_ACTIVITIES : []);
 
 var TAXONOMY_TAGS = ["kidFriendly", "dogFriendly", "food", "liveMusic", "comedy", "hiking", "playground"];
 var ACTIVITY_TYPES = ["outdoors", "indoors", "water"];
@@ -13,6 +14,9 @@ var editingActivityId = null;
 
 var state = {
   character: localStorage.getItem("character") || "ron",
+  view: "anytime",
+  seasonalRange: "upcoming",
+  holiday: "",
   activityType: null,
   selectedTags: [],
   introIndex: null
@@ -24,8 +28,14 @@ function getTaxonomy(activity) {
   return override || base;
 }
 
-function filterActivities(activities) {
+function filterActivities(activities, today) {
+  today = today || austinDate();
   return activities.filter(function(activity) {
+    if (Boolean(activity.seasonal) !== (state.view === "seasonal")) return false;
+    if (activity.seasonal) {
+      if (state.holiday && activity.seasonal.holiday !== state.holiday) return false;
+      if (state.seasonalRange === "upcoming" && seasonalTiming(activity.seasonal, today).daysUntil > 90) return false;
+    }
     var taxonomy = getTaxonomy(activity);
     if (!taxonomy) return false;
     if (state.activityType && taxonomy.category !== state.activityType) return false;
@@ -34,8 +44,7 @@ function filterActivities(activities) {
       if (taxonomy.tags.indexOf(state.selectedTags[i]) === -1) return false;
     }
 
-    if (activity.eventDate) {
-      var today = new Date().toISOString().split("T")[0];
+    if (!activity.seasonal && activity.eventDate) {
       if (activity.eventDate < today) return false;
     }
 
@@ -90,6 +99,10 @@ function renderCharacterPicker() {
 }
 
 function renderFilters() {
+  renderActiveButtons("[data-view]", state.view);
+  renderActiveButtons("[data-range]", state.seasonalRange);
+  document.getElementById("seasonal-controls").hidden = state.view !== "seasonal";
+  document.getElementById("holiday-filter").value = state.holiday;
   renderActiveButtons('[data-filter="activityType"]', state.activityType);
   var tagButtons = document.querySelectorAll('[data-filter="tag"]');
 
@@ -99,13 +112,15 @@ function renderFilters() {
   }
 
   var clearButton = document.getElementById("clear-filters");
-  clearButton.style.display = state.activityType || state.selectedTags.length ? "inline-block" : "none";
+  clearButton.style.display = state.activityType || state.selectedTags.length || state.holiday ? "inline-block" : "none";
 }
 
 function renderActiveButtons(selector, value) {
   var buttons = document.querySelectorAll(selector);
   for (var i = 0; i < buttons.length; i++) {
-    buttons[i].classList.toggle("active", value === buttons[i].getAttribute("data-value"));
+    var buttonValue = buttons[i].getAttribute("data-value") || buttons[i].getAttribute("data-view") || buttons[i].getAttribute("data-range");
+    buttons[i].classList.toggle("active", value === buttonValue);
+    buttons[i].setAttribute("aria-pressed", String(value === buttonValue));
   }
 }
 
@@ -145,10 +160,15 @@ function renderResults() {
   var resultsElement = document.getElementById("results");
   var metaElement = document.getElementById("results-meta");
 
-  shuffleArray(filtered);
+  if (state.view === "seasonal") {
+    var today = austinDate();
+    filtered.sort(function(a, b) {
+      return seasonalTiming(a.seasonal, today).daysUntil - seasonalTiming(b.seasonal, today).daysUntil || a.name.localeCompare(b.name);
+    });
+  } else shuffleArray(filtered);
 
   if (filtered.length === 0) {
-    metaElement.innerHTML = "";
+    metaElement.textContent = state.view === "seasonal" ? "No seasonal activities match. Try Full year, another season, or clear the filters." : "";
     resultsElement.innerHTML = '<div class="empty-state" style="border-color: ' + character.color + ';">'
       + '<p class="empty-emoji">' + character.emoji + '</p>'
       + '<p class="empty-text">"' + character.emptyState + '"</p>'
@@ -182,6 +202,7 @@ function renderActivityCard(activity, character) {
     + '<p>"' + getQuip(character, activity) + '"</p>'
     + '<cite>— ' + character.name.split(" ")[0] + '</cite>'
     + '</blockquote>'
+    + renderSeasonalDetails(activity)
     + '<p class="card-description">' + activity.description + '</p>'
     + '<div class="card-footer">'
     + '<div class="card-tags">' + tagHtml + '</div>'
@@ -192,6 +213,15 @@ function renderActivityCard(activity, character) {
     + '<button class="card-action" data-action="leave-feedback" data-activity-id="' + activity.id + '">Leave note</button>'
     + '</div>'
     + '</article>';
+}
+
+function renderSeasonalDetails(activity) {
+  if (!activity.seasonal) return "";
+  return '<div class="card-season"><strong>' + escapeHtml(activity.seasonal.label) + '</strong>'
+    + (activity.needsConfirmation ? '<p><strong>Needs confirmation</strong></p>' : '')
+    + '<p>Recurs annually · Check this year’s details</p>'
+    + '<a href="' + escapeHtml(activity.sourceUrl) + '" target="_blank" rel="noopener">Source</a>'
+    + '<span> · Last checked ' + escapeHtml(activity.checkedAt) + '</span></div>';
 }
 
 function formatTagName(tag) {
@@ -231,6 +261,11 @@ function validateTaxonomy(taxonomy) {
 
 function stateToHash() {
   var parts = [];
+  if (state.view === "seasonal") {
+    parts.push("view=seasonal");
+    if (state.seasonalRange === "year") parts.push("range=year");
+    if (state.holiday) parts.push("holiday=" + state.holiday);
+  }
   if (state.character !== "ron") parts.push("c=" + state.character);
   if (state.activityType) parts.push("a=" + state.activityType);
   if (state.selectedTags.length) parts.push("tags=" + state.selectedTags.join(","));
@@ -238,6 +273,11 @@ function stateToHash() {
 }
 
 function hashToState() {
+  state.view = "anytime";
+  state.seasonalRange = "upcoming";
+  state.holiday = "";
+  state.activityType = null;
+  state.selectedTags = [];
   var hash = window.location.hash.replace("#", "");
   if (!hash) return;
 
@@ -245,6 +285,9 @@ function hashToState() {
     var parts = pair.split("=");
     var key = parts[0];
     var value = parts[1];
+    if (key === "view" && value === "seasonal") state.view = value;
+    if (key === "range" && value === "year") state.seasonalRange = value;
+    if (key === "holiday" && ["halloween", "christmas", "july-fourth", "other"].indexOf(value) !== -1) state.holiday = value;
     if (key === "c" && CHARACTERS[value]) state.character = value;
     if (key === "a" && ACTIVITY_TYPES.indexOf(value) !== -1) state.activityType = value;
     if (key === "tags" && value) {
@@ -259,6 +302,23 @@ function updateHash() {
 }
 
 function setupEventHandlers() {
+  window.addEventListener("hashchange", function() { hashToState(); render(); });
+  document.querySelector(".guide-tabs").addEventListener("click", function(event) {
+    var button = event.target.closest("[data-view]");
+    if (!button) return;
+    state.view = button.getAttribute("data-view");
+    updateHash(); render();
+  });
+  document.getElementById("seasonal-controls").addEventListener("click", function(event) {
+    var button = event.target.closest("[data-range]");
+    if (!button) return;
+    state.seasonalRange = button.getAttribute("data-range");
+    updateHash(); render();
+  });
+  document.getElementById("holiday-filter").addEventListener("change", function(event) {
+    state.holiday = event.target.value;
+    updateHash(); render();
+  });
   document.getElementById("character-row").addEventListener("click", function(event) {
     var button = event.target.closest(".character-btn");
     if (!button) return;
@@ -289,6 +349,7 @@ function setupEventHandlers() {
   document.getElementById("clear-filters").addEventListener("click", function() {
     state.activityType = null;
     state.selectedTags = [];
+    state.holiday = "";
     updateHash();
     render();
   });

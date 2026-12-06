@@ -748,3 +748,15 @@ body.sheet-open {
     border-radius: 18px 18px 0 0;
   }
 }
+
+/* Seasonal collection */
+.guide-tabs { display: flex; gap: 8px; margin: 20px 0 12px; }
+.guide-tab { flex: 1; padding: 12px; border: 2px solid #2C1810; border-radius: 10px; background: transparent; color: #2C1810; font: inherit; font-weight: 700; cursor: pointer; }
+.guide-tab.active { background: #2C1810; color: #FFEFD5; }
+.seasonal-controls { padding: 16px; border: 1px solid #cdbb9c; border-radius: 10px; margin-bottom: 16px; }
+.seasonal-controls p { margin-bottom: 12px; }
+.seasonal-controls label { display: block; margin-top: 12px; }
+.seasonal-controls select { width: 100%; min-height: 44px; font: inherit; padding: 8px; border: 1px solid #a38b6b; border-radius: 8px; background: #fff; color: #2C1810; }
+.card-season { background: #fff4dd; border-radius: 8px; padding: 12px; margin: 12px 0; font-size: 0.9rem; }
+.card-season a { color: #65401c; }
+.guide-tab:focus-visible, .pill:focus-visible { outline: 3px solid #b87800; outline-offset: 3px; }

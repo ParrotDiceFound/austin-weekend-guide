@@ -265,6 +265,15 @@ const PARKS_OUTDOOR_ACTIVITIES = [
   // OTHER OUTDOOR ACTIVITIES
   // ============================================================
   {
+    id: "red-bud-isle",
+    name: "Red Bud Isle",
+    description: "A wooded peninsula at the edge of Lady Bird Lake near Tom Miller Dam, Red Bud Isle is one of Austin's best places for an easy outing with both a kid and a dog. The park is a designated off-leash area, with a short, mostly flat loop through the trees and several shoreline access points where dogs like to splash. For young kids, the appeal is the simple nature walk, water views, and abundance of dogs rather than a playground; keep them close around the shoreline and only bring kids who are comfortable around off-leash dogs. You can drive directly onto the isle, but the small parking lot fills quickly on pleasant weekends, so mornings are the reliable bet. Free. Before letting a dog enter or drink from the lake, check the City of Austin's current algae advisory — blue-green algae can be toxic to pets.",
+    link: "https://www.austintexas.gov/parks/locations/lady-bird-lake",
+    neighborhood: "West Austin / Lake Austin",
+    cost: "free",
+    eventDate: null, venue: null, source: "curated", sourceUrl: null
+  },
+  {
     id: "austin-nature-science-center",
     name: "Austin Nature & Science Center",
     description: "A free nature center tucked into the northwest corner of Zilker Park, surrounded by the Zilker Nature Preserve. Established in 1960, it offers hands-on exhibits about Central Texas wildlife and natural history. Inside, the Naturalist's Workshop has a Trade Counter where kids can trade natural objects (rocks, feathers, fossils) for points and other specimens — a concept that captivates kids far longer than you'd expect. Outdoor exhibits include live native animals (hawks, owls, snakes, turtles) that can't be returned to the wild. The Dino Pit is an outdoor fossil dig where kids excavate replica dinosaur bones from sand. The adjacent Zilker Nature Preserve offers on-your-own hiking with trailheads ranging from easy to 'Steep & Rugged.' Hours are Monday-Saturday 9 AM-5 PM, Sunday 12-5 PM. Parking in the lot across from the entrance on Stratford Drive, just under Mopac. The combination of free indoor exhibits, live animals, fossil digging, and hiking trails makes this one of the best values in Austin for families. Works rain or shine — the indoor exhibits are good enough to carry a rainy morning. Best for ages 2-10.",
